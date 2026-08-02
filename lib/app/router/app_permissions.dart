@@ -1,0 +1,93 @@
+import 'package:aidbridge/core/models/app_user.dart';
+
+enum AppPermission {
+  viewDashboard,
+  viewIncidents,
+  createIncident,
+  editIncident,
+  viewShelters,
+  createShelter,
+  editShelter,
+  viewAlerts,
+  createAlert,
+  editAlert,
+  viewResponders,
+  assignResponder,
+  viewHistory,
+  viewUsers,
+  manageUsers,
+  viewSos,
+  triggerSos,
+  viewContacts,
+  viewChecklist,
+}
+
+class RolePermissions {
+  static const Map<UserRole, Set<AppPermission>> _roleMap = {
+    UserRole.admin: {
+      AppPermission.viewDashboard,
+      AppPermission.viewIncidents,
+      AppPermission.createIncident,
+      AppPermission.editIncident,
+      AppPermission.viewShelters,
+      AppPermission.createShelter,
+      AppPermission.editShelter,
+      AppPermission.viewAlerts,
+      AppPermission.createAlert,
+      AppPermission.editAlert,
+      AppPermission.viewResponders,
+      AppPermission.assignResponder,
+      AppPermission.viewHistory,
+      AppPermission.viewUsers,
+      AppPermission.manageUsers,
+      AppPermission.viewSos,
+      AppPermission.viewContacts,
+      AppPermission.viewChecklist,
+    },
+    UserRole.coordinator: {
+      AppPermission.viewDashboard,
+      AppPermission.viewIncidents,
+      AppPermission.createIncident,
+      AppPermission.editIncident,
+      AppPermission.viewShelters,
+      AppPermission.createShelter,
+      AppPermission.editShelter,
+      AppPermission.viewAlerts,
+      AppPermission.createAlert,
+      AppPermission.editAlert,
+      AppPermission.viewResponders,
+      AppPermission.assignResponder,
+      AppPermission.viewHistory,
+      AppPermission.viewSos,
+      AppPermission.viewContacts,
+      AppPermission.viewChecklist,
+    },
+    UserRole.responder: {
+      AppPermission.viewDashboard,
+      AppPermission.viewIncidents,
+      AppPermission.editIncident,
+      AppPermission.viewShelters,
+      AppPermission.viewAlerts,
+      AppPermission.viewResponders,
+      AppPermission.viewHistory,
+      AppPermission.viewSos,
+      AppPermission.viewContacts,
+      AppPermission.viewChecklist,
+    },
+    UserRole.citizen: {
+      AppPermission.viewDashboard,
+      AppPermission.viewIncidents,
+      AppPermission.createIncident,
+      AppPermission.viewShelters,
+      AppPermission.viewAlerts,
+      AppPermission.viewSos,
+      AppPermission.triggerSos,
+      AppPermission.viewContacts,
+      AppPermission.viewChecklist,
+    },
+  };
+
+  static bool hasPermission(UserRole role, AppPermission permission) {
+    return _roleMap[role]?.contains(permission) ?? false;
+  }
+}

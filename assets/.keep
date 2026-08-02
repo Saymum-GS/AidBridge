@@ -1,0 +1,1 @@
+The directory is intentionally kept to trigger AssetManifest generation to fix google_fonts crash on Flutter Web.
